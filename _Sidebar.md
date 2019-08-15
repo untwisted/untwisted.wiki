@@ -1,5 +1,4 @@
-#### [The Dispatcher class](https://github.com/untwisted/untwisted/wiki/The-dispatcher-class)
-#### [The-event-driven-paradigm](https://github.com/untwisted/untwisted/wiki/The-event-driven-paradigm)
+#### [Home](https://github.com/untwisted/untwisted/wiki)
 #### [Super-socket-class](https://github.com/untwisted/untwisted/wiki/Super-socket-class)
 #### [Event-arguments](https://github.com/untwisted/untwisted/wiki/Event-arguments)
 #### [Event-types](https://github.com/untwisted/untwisted/wiki/Event-types)
