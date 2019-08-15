@@ -1,4 +1,5 @@
 #### [Home](https://github.com/untwisted/untwisted/wiki)
+#### [The Dispatcher class](https://github.com/untwisted/untwisted/wiki/The-dispatcher-class)
 #### [Super-socket-class](https://github.com/untwisted/untwisted/wiki/Super-socket-class)
 #### [Event-arguments](https://github.com/untwisted/untwisted/wiki/Event-arguments)
 #### [Event-types](https://github.com/untwisted/untwisted/wiki/Event-types)
