@@ -23,10 +23,143 @@ an event emitter. The reactor scales opened super sockets for read and write eve
 When a given handle that is mapped to a given event also spawns an event then it is said to be an extension
 in the untwisted context.
 
+A handle or an extension can be any kind of callable object.  The example below shows a basic example of
+a string event and a function being used as a handle.
+
 ~~~python
+from untwisted.network import SuperSocket
+
+def handle(ssock):
+    print('200 was spawned!')
+
+ssock = SuperSocket()
+ssock.add_map('200', handle)
+ssock.drive('200')
+~~~
+
+That would output:
+
+~~~
+200 was spawned!
+~~~
+
+That should be useful to help you to understand how untwisted is used to implement networking applications. 
+
+The line below imports the most important class in the whole framework. 
+
+~~~python
+from untwisted.network import SuperSocket
+~~~
+
+The module below contains three important abstractions that are used in untwisted to perform I/O asynchronously.
+Untwisted also offers SSL connections on sockets.
+
+~~~python
+untwisted.network
+~~~
+
+Here it is defined a handle that will be called when the string '200' is spawned as an event.
+
+~~~python
+def handle(ssock):
+    print('200 was spawned!')
 
 ~~~
 
-Untwisted has builtin extensions that are used to abstract the complexity of implementing client or server networking
-applications.
+It instantiates a SuperSocket instance it is pretty much like a normal socket, it has a file descriptor etc. When a 
+SuperSocket class is instantiated it registers itself in untwisted default reactor. Untwisted default reactor is select based
+on Windows or platforms that do not implement Epoll. Epoll reactor is default on Linux systems.
 
+~~~python
+ssock = SuperSocket()
+
+~~~
+
+It merely binds the so defined function to the string event '200'. That basically means that when such an event
+occurs then that handle will be called.
+
+~~~python
+ssock.add_map('200', handle)
+~~~
+
+This basically spawns the string event '200' when it happens the handle function is called with a ssock socket
+instance as argument. That is useful to have handles called with the SuperSocket instance where it arouse the event.
+
+~~~python
+ssock.drive('200')
+~~~
+
+There will exist circumstances where an application has tons of opened super sockets and handles mapped to them
+and events will be raising all time. When a handle knows from where an event comes it is possible to send data back through 
+the super socket or take specific action to change the application state.
+
+Consider the example below as a mean of getting yourself more familiar with untwisted workings.
+
+~~~python
+from untwisted.network import SuperSocket
+
+def handle_response(ssock, data):
+    version, code, reason = data.split(' ')
+    ssock.drive(code)
+
+def handle_success(ssock):
+    print('200 was spawned!')
+
+RESPONSE = 0
+ssock = SuperSocket()
+ssock.add_map(RESPONSE, handle_response)
+ssock.add_map('200', handle_success)
+
+ssock.drive(RESPONSE, 'HTTP/1.1 200 OK')
+~~~
+
+That would output:
+
+~~~
+200 was spawned!
+~~~
+
+The code above simulates part of a Web Server response after a succesful request. It first defines two handles.
+
+~~~python
+def handle_response(ssock, data):
+    version, code, reason = data.split(' ')
+    ssock.drive(code)
+~~~
+
+The above handle receives an argument that is supposed to be a string with a defined format. In the context
+it would be a http response head line. It merely splits the string into three chunks and spawns the second chunk
+as an event in the SuperSocket instance where it was called from.
+
+The second handle just prints out the message that informs the string event '200' just happened.
+
+~~~python
+def handle_success(ssock):
+    print('200 was spawned!')
+~~~
+
+The following statement just spawns the RESPONSE event that was previously defined as an integer.  It also
+sends the string 'HTTP/1.1 200 OK' as a RESPONSE event argument.
+
+~~~python
+ssock.drive(RESPONSE, 'HTTP/1.1 200 OK')
+~~~
+
+Untwisted has builtin extensions/handles that are used to abstract the complexity of implementing client or server networking
+applications. You can implement your own extensions and reuse them along your applications.
+
+The function defined in the previous example is an extension since it spawns events when it is called.
+
+~~~python
+def handle_response(ssock, data):
+    version, code, reason = data.split(' ')
+    ssock.drive(code)
+~~~
+
+On the other hand the function below isn't an extension since it doesn't spawn events from.
+
+~~~python
+def handle_success(ssock):
+    print('200 was spawned!')
+
+~~~

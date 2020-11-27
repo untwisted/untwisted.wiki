@@ -1,13 +1,13 @@
 #### [Home](https://github.com/untwisted/untwisted/wiki)
-#### [The Dispatcher class](https://github.com/untwisted/untwisted/wiki/The-dispatcher-class)
+#### [The SuperSocket class](https://github.com/untwisted/untwisted/wiki/The-SuperSocket-class)
 #### [Event arguments](https://github.com/untwisted/untwisted/wiki/Event-arguments)
 #### [Event types](https://github.com/untwisted/untwisted/wiki/Event-types)
-#### [Builtin Events](https://github.com/untwisted/untwisted/wiki/Builtin-Events)
 #### [Handle execution order](https://github.com/untwisted/untwisted/wiki/Handle-execution-order)
 #### [Handle return values](https://github.com/untwisted/untwisted/wiki/Handle-return-values)
 #### [Exceptions](https://github.com/untwisted/untwisted/wiki/Exceptions)
 #### [Spawning events](https://github.com/untwisted/untwisted/wiki/Spawning-events)
 #### [Unbinding handles](https://github.com/untwisted/untwisted/wiki/Unbinding-handles)
+#### [Builtin Events](https://github.com/untwisted/untwisted/wiki/Builtin-Events)
 #### [Client Extension](https://github.com/untwisted/untwisted/wiki/Client-Extension)
 #### [Server Extension](https://github.com/untwisted/untwisted/wiki/Server-Extension)
 #### [Client Extension](https://github.com/untwisted/untwisted/wiki/Client-Extension)
@@ -28,5 +28,7 @@
 #### [Tasks](https://github.com/untwisted/untwisted/wiki/Tasks)
 #### [Threads](https://github.com/untwisted/untwisted/wiki/Threads)
 #### [Timers](https://github.com/untwisted/untwisted/wiki/Timers)
+#### [The Dispatcher class](https://github.com/untwisted/untwisted/wiki/The-dispatcher-class)
+
 
 
