@@ -163,3 +163,65 @@ def handle_success(ssock):
     print('200 was spawned!')
 
 ~~~
+
+Let us try something hotter. Consider the following example that helps to understand a bit of untwisted reactor.
+
+
+~~~python
+from untwisted.network import SuperSocket
+from untwisted.event import WRITE
+from untwisted import core
+from untwisted.core import die
+
+def handle_write(ssock):
+    print('Socket is available for writing!')
+    die('Stopping reactor!')
+
+ssock = SuperSocket()
+sock.connect_ex(('www.google.com.br', 443))
+
+ssock.add_map(WRITE, handle_write)
+core.gear.mainloop()
+~~~
+
+That would output:
+
+~~~
+Socket is available for writing!
+Stopping reactor!
+~~~
+
+The below line is importing one of the builtin events of untwisted. Such a module event
+contains other basic events that are used along untwisted extensions.
+
+~~~python
+from untwisted.event import WRITE
+~~~
+
+The following statement is responsible for connecting to the host www.google.com.br on port 443. It 
+is made in a non blocking manner due to the usage of the method connect_ex.
+
+The line below just maps the WRITE event to the handle_write.
+
+~~~python
+ssock.add_map(WRITE, handle_write)
+~~~
+
+Once everything is set then the reactor is started with:
+
+~~~python
+core.gear.mainloop()
+~~~
+
+When the reactor is started it will keep scaling sockets for reading or writing and when one is available for either
+reading or writing then events like READ or WRITE are spawned in the given SuperSocket.
+
+In the previous example when the super socket is available for writing it calls handle_write function then
+a message is printed out and the reactor is stopped due to the call to the die function. 
+
+In case the call to the die function wasn't made then the reactor would run forever. That is usually what you want in your
+networking applications however in the previous example it wouldn't be much of a pedagogical approach. 
+
+
+
+
