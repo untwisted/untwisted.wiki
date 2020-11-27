@@ -4,7 +4,6 @@
 #### [Event types](https://github.com/untwisted/untwisted/wiki/Event-types)
 #### [Event arguments](https://github.com/untwisted/untwisted/wiki/Event-arguments)
 #### [Handle Execution](https://github.com/untwisted/untwisted/wiki/Handle-Execution)
-#### [Handle return values](https://github.com/untwisted/untwisted/wiki/Handle-return-values)
 #### [Exceptions](https://github.com/untwisted/untwisted/wiki/Exceptions)
 #### [Unbinding handles](https://github.com/untwisted/untwisted/wiki/Unbinding-handles)
 #### [Builtin Events](https://github.com/untwisted/untwisted/wiki/Builtin-Events)
