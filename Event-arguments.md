@@ -5,6 +5,8 @@ to fully characterize the event itself.
 Consider the example below.
 
 ~~~python
+from untwisted.network import SuperSocket
+
 def handle0(ssock, arg0, arg1, arg2, arg3):
     print('Handle0 args:', arg0, arg1, arg2, arg3)
 
