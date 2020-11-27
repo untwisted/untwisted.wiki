@@ -3,7 +3,7 @@
 #### [Spawning events](https://github.com/untwisted/untwisted/wiki/Spawning-events)
 #### [Event types](https://github.com/untwisted/untwisted/wiki/Event-types)
 #### [Event arguments](https://github.com/untwisted/untwisted/wiki/Event-arguments)
-#### [Handle execution order](https://github.com/untwisted/untwisted/wiki/Handle-execution-order)
+#### [Handle Execution](https://github.com/untwisted/untwisted/wiki/Handle-Execution)
 #### [Handle return values](https://github.com/untwisted/untwisted/wiki/Handle-return-values)
 #### [Exceptions](https://github.com/untwisted/untwisted/wiki/Exceptions)
 #### [Unbinding handles](https://github.com/untwisted/untwisted/wiki/Unbinding-handles)

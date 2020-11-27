@@ -60,10 +60,15 @@ time to unregister the super socket off the reactor. The method below is respons
 SuperSocket.destroy
 ~~~
 
-That will take the SuperSocket instance off the reactor and it will no longer be scaled for writing or reading.
+That will take the SuperSocket instance off the reactor and it will no longer be scaled for writing or reading. The method above
+will not close the underlying file descriptor though. It is necessary to make a call to the close method.
+
+~~~python
+SuperSocket.close
+~~~
 
 The way of how untwisted reactor scales a given SuperSocket for reading or writing it consists of checking whether
-such a SuperSocket instance contains handles mapped to READ or WRITE event.  Untwisted has extensions to both
+such a SuperSocket instance contains handles mapped to READ or WRITE event.  Untwisted has extensions for both
 reading and writing data automatically from a given SuperSocket instance. It is important to keep in mind that
 you will rarely be dealing with the builtin events READ or WRITE.
 
