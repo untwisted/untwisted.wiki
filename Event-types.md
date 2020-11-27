@@ -42,10 +42,10 @@ That would output.
 Server response arrived.
 ~~~
 
-In the above example it inherits RESPONSE from Event class to make a new event to model
+In the above example it inherits HttpConnection.RESPONSE from Event class to make a new event to model
 the situation in which the server has sent the response then closed the connection.
 
-You cuold use also strings however it may get messed up depending on the internet protocol
+You could use also strings however it may get messed up depending on the internet protocol
 that you are working with unless you defined an specific format that differs from the internet protocol
 specification.
 
