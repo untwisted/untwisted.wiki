@@ -88,6 +88,8 @@ is not the best thing to be made.
 For instance.
 
 ~~~python
+from untwisted.network import SuperSocket
+
 RESPONSE = 0
 def handle_response(ssock, data):
     version, code, reason = data.split(' ', 2)
@@ -130,5 +132,48 @@ You would need to mess with handle_success to adjust it to your needs.
 When using handle arguments to create new combinations of events it spares you time when debugging applications also extending
 them with new functionalities.
 
+You can spawn events in SuperSocket instances anywhere in your application as long you keep reference to the instances. There will exist
+situations it happens an event in a SuperSocket instance and it is necessary to spawn events in another SuperSocket instance.
+
+Consider the example below.
+
+~~~python
+from untwisted.network import SuperSocket
+
+CLOSE = 0
+ERROR  = 1
+def handle_close(peer, ssock):
+    ssock.drive(ERROR)
+    print('Peer closed')
+
+def handle_error(ssock):
+    print('Channel is closed. Peer closed.')
+
+def create_chan(peer):
+    ssock = SuperSocket()
+    peer.add_map(CLOSE, handle_close, ssock)
+    return ssock
+
+peer = SuperSocket()
+ssock = create_chan(peer)
+ssock.add_map(ERROR, handle_error)
+peer.drive(CLOSE)
+~~~
+
+Would output.
+
+~~~
+Channel is closed. Peer closed.
+Peer closed
+~~~
+
+The above example simulates the scenary where a given connection depends on other connection to remain alive. Obviously it would be
+possible to just keep a reference to the peer connection then close it when CLOSE event happens. 
+
+The obvious manner wouldn't allow parts of your application to know what happened with the peer connection. When using ERROR in that 
+scenary it could allow your application to be extended more easily when in is necessary. 
+
+Imagine you had 100 connections depending on a single connection to remain alive and different actions to be taken
+for each one of the connextions. it would justify the ERROR event being introduced.
 
 
