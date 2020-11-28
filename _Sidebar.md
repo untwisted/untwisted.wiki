@@ -5,7 +5,7 @@
 #### [Event arguments](https://github.com/untwisted/untwisted/wiki/Event-arguments)
 #### [Handle Execution](https://github.com/untwisted/untwisted/wiki/Handle-Execution)
 #### [Exceptions](https://github.com/untwisted/untwisted/wiki/Exceptions)
-#### [Map Deletion](https://github.com/untwisted/untwisted/wiki/Unbinding-handles)
+#### [Map Deletion](https://github.com/untwisted/untwisted/wiki/Map-Deletion.md)
 #### [Builtin Events](https://github.com/untwisted/untwisted/wiki/Builtin-Events)
 #### [Client Extension](https://github.com/untwisted/untwisted/wiki/Client-Extension)
 #### [SockReader Extension](https://github.com/untwisted/untwisted/wiki/SockReader-Extension)
