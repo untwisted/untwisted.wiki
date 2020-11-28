@@ -38,6 +38,19 @@ ssock.add_map(CONNECT_ERR, handle_connect_err)
 core.gear.mainloop()
 ~~~
 
+That would output.
+
+~~~
+The ssock is connected.
+It was sent bytes: 8
+Received: b'HTTP/1.1 400 Bad Request\r\nServer: awselb/2.0\r\nDate: Sat, 28 Nov 2020 01:54:07 GMT\r\n
+Content-Type: text/html\r\nContent-Length: 122\r\nConnection: close\r\n\r\n<html>\r\n<head><title>400 
+Bad Request</title></head>\r\n<body>\r\n<center><h1>400 Bad Request</h1>
+</center>\r\n</body>\r\n</html>\r\n'
+
+Server closed.
+~~~
+
 The above example connects to httpbin.org on port 80 then sends a bad HTTP request. The server
 responds then it closes the connection. 
 
