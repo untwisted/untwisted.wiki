@@ -12,6 +12,3 @@ The select reactor can be used in Unix and Win32 platforms.
 
 The epoll reactor is used in Linux platforms, it is default in Linux.
 
-**Poll**
-
-It is used in Unix platforms (Not implemented yet).
