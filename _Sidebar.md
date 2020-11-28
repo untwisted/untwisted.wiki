@@ -20,7 +20,6 @@
 #### [Helper SSL Functions](https://github.com/untwisted/untwisted/wiki/Helper-SSL-Functions)
 #### [Terminator Extension](https://github.com/untwisted/untwisted/wiki/Terminator-Extension)
 #### [AccUntil Extension](https://github.com/untwisted/untwisted/wiki/AccUntil-Extension)
-#### [TmpFile Extension](https://github.com/untwisted/untwisted/wiki/TmpFile-Extension)
 #### [Reactors](https://github.com/untwisted/untwisted/wiki/Reactors)
 #### [Process Talk](https://github.com/untwisted/untwisted/wiki/Process-Talk)
 #### [Tasks](https://github.com/untwisted/untwisted/wiki/Tasks)
