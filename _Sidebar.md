@@ -22,7 +22,7 @@
 #### [AccUntil Extension](https://github.com/untwisted/untwisted/wiki/AccUntil-Extension)
 #### [TmpFile Extension](https://github.com/untwisted/untwisted/wiki/TmpFile-Extension)
 #### [Reactors](https://github.com/untwisted/untwisted/wiki/Reactors)
-#### [Pocesses Talk](https://github.com/untwisted/untwisted/wiki/Process-Talk)
+#### [Process Talk](https://github.com/untwisted/untwisted/wiki/Process-Talk)
 #### [Tasks](https://github.com/untwisted/untwisted/wiki/Tasks)
 #### [Threads](https://github.com/untwisted/untwisted/wiki/Threads)
 #### [Timers](https://github.com/untwisted/untwisted/wiki/Timers)
