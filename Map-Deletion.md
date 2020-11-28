@@ -31,4 +31,6 @@ that is used to unbind all handles off a given event.
 ssock.del_all('Event', handle)
 ~~~
 
-The above call would unbind all maps where handle was associated with the event 'Event'.
+The above call would unbind all maps where handle was associated with the event 'Event'. When maps
+are deleted in the event chain it may not refrain handles from being called at all. The same situation
+occurs when adding maps.
