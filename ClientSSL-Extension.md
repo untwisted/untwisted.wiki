@@ -40,4 +40,5 @@ It would output.
 Connected !
 ~~~
 
-Then it stops the reactor.
+Then it stops the reactor. The SSL is a SuperSocket that is used for SSL connections. It works alike SuperSocket
+in non secure connections.

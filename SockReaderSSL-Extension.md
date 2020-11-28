@@ -5,12 +5,12 @@ The example below shows its usage.
 ~~~python
 from untwisted.event import SSL_CONNECT, SSL_CONNECT_ERR, \
 SSL_CERTIFICATE_ERR, LOAD, CLOSE
-from untwisted.client import ClientSSL
-from untwisted.sock_reader import SockReaderSSL
-from untwisted import core
-from untwisted.core import die
-from untwisted.network import SSL
 from socket import socket, AF_INET, SOCK_STREAM
+from untwisted.sock_reader import SockReaderSSL
+from untwisted.client import ClientSSL
+from untwisted.network import SSL
+from untwisted.core import die
+from untwisted import core
 import ssl
 
 def handle_connect(con):
@@ -24,12 +24,10 @@ def handle_load(con, data):
 
 sock    = socket(AF_INET, SOCK_STREAM)
 context = ssl.create_default_context()
-con     = SSL(context.wrap_socket(sock, 
-do_handshake_on_connect=False, 
+con     = SSL(context.wrap_socket(sock, do_handshake_on_connect=False, 
 server_hostname='www.google.com.br'))
 
 ClientSSL(con)
-
 down_connection = lambda con, err: die(err)
 con.add_map(SSL_CONNECT, handle_connect)
 con.add_map(SSL_CONNECT_ERR, down_connection)
