@@ -26,7 +26,6 @@
 #### [Tasks](https://github.com/untwisted/untwisted/wiki/Tasks)
 #### [Threads](https://github.com/untwisted/untwisted/wiki/Threads)
 #### [Timers](https://github.com/untwisted/untwisted/wiki/Timers)
-#### [The Dispatcher class](https://github.com/untwisted/untwisted/wiki/The-dispatcher-class)
 
 
 
