@@ -113,7 +113,7 @@ the exception occurs the python interpreter writes the exception description to 
 the ChildStderr instance.
 
 When the python interpreter writes to stdout then ChildStdout instance has a LOAD event fired as well. The ChildStdin
-is a wrapper aroudn the process to send data to the process itself.
+is a wrapper around the process to send data to the process itself.
 
 Both ChildStdout, ChildStderr are event emitters, you can bind handles to it in the same fashion as you would do with SuperSocket or Device instances.
 As it occurs with Supersocket or Device it is possible to reuse existing extensions like those in untwisted.splits once them are working on LOAD
