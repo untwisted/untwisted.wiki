@@ -7,28 +7,40 @@ when there is some issue with your ssl certificate.
 ~~~python
 from untwisted.client import ClientSSL, SSL_CONNECT, SSL_CONNECT_ERR, \
 SSL_CERTIFICATE_ERR
+from socket import socket, AF_INET, SOCK_STREAM
 from untwisted import core
 from untwisted.core import die
-from untwisted.network import SSL
-from socket import socket, AF_INET, SOCK_STREAM
+from untwisted.network import SuperSocketSSL
 import ssl
 
-def on_connect(con):
+def handle_connect(con):
     print('Connected !')
     die()
 
-sock    = socket(AF_INET, SOCK_STREAM)
-context = ssl.create_default_context()
-con     = SSL(context.wrap_socket(sock, 
-do_handshake_on_connect=False, server_hostname='www.google.com.br'))
-ClientSSL(con)
+def handle_connect_err(con, err):
+    print('Connection refused.')
+    die()
 
-con.add_map(SSL_CONNECT, on_connect)
-con.add_map(SSL_CONNECT_ERR, lambda con, err: die(err))
-con.add_map(SSL_CERTIFICATE_ERR, lambda con, err: die(err))
+def handle_certificate_err(con, err):
+    print('Certificate rr.')
+    die()
 
-con.connect_ex(('www.google.com.br', 443))
-core.gear.mainloop()
+if __name__ == '__main__':
+    sock = socket(AF_INET, SOCK_STREAM)
+    context = ssl.create_default_context()
+
+    wrap = context.wrap_socket(sock, do_handshake_on_connect=False, 
+    server_hostname='www.google.com.br')
+
+    con = SuperSocketSSL(wrap)
+    ClientSSL(con)
+    
+    con.add_map(SSL_CONNECT, handle_connect)
+    con.add_map(SSL_CONNECT_ERR, handle_connect_err)
+    con.add_map(SSL_CERTIFICATE_ERR, handle_certificate_err)
+    
+    con.connect_ex(('www.google.com.br', 443))
+    core.gear.mainloop()    
 ~~~
 
 The above code shows the ClientSSL usage, it is slightly cumbersome. There are helper functions to set up
