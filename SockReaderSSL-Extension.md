@@ -3,8 +3,7 @@ The SockReaderSSL extension works alike SockReader but for secure connections. I
 The example below shows its usage.
 
 ~~~python
-from untwisted.event import SSL_CONNECT, SSL_CONNECT_ERR, \
-SSL_CERTIFICATE_ERR, LOAD, CLOSE
+from untwisted.event import SSL_CONNECT, SSL_CONNECT_ERR, LOAD, CLOSE
 from socket import socket, AF_INET, SOCK_STREAM
 from untwisted.network import SuperSocketSSL
 from untwisted.sock_reader import SockReaderSSL
@@ -33,10 +32,6 @@ def handle_connect_err(con, err):
     print('Connection refused.')
     die()
 
-def handle_certificate_err(con, err):
-    print('Certificate rr.')
-    die()
-
 if __name__ == '__main__':
     sock    = socket(AF_INET, SOCK_STREAM)
     context = ssl.create_default_context()
@@ -49,10 +44,10 @@ if __name__ == '__main__':
 
     con.add_map(SSL_CONNECT, handle_connect)
     con.add_map(SSL_CONNECT_ERR, handle_connect_err)
-    con.add_map(SSL_CERTIFICATE_ERR, handle_certificate_err)
     
     con.connect_ex(('www.google.com.br', 443))
     core.gear.mainloop()    
+
 ~~~
 
 The above example shows how to use SockReader it is cumbersome to setup SSL connections manually. There is

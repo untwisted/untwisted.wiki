@@ -1,12 +1,10 @@
 Untwisted provides a ClientSSL extension to deal with SSL connections. The ClientSSL extension works alike the Client one. It is meant
 to abstract away complexity when working with sockets in non blocking mode.
 
-The ClientSSL spawns three events SSL_CONNECT, SSL_CONNECT_ERR and SSL_CERTIFICATE_ERR. The SSL_CERTIFICATE_ERR happens
-when there is some issue with your ssl certificate.
+The ClientSSL spawns three events SSL_CONNECT, SSL_CONNECT_ERR. 
 
 ~~~python
-from untwisted.client import ClientSSL, SSL_CONNECT, SSL_CONNECT_ERR, \
-SSL_CERTIFICATE_ERR
+from untwisted.client import ClientSSL, SSL_CONNECT, SSL_CONNECT_ERR
 from socket import socket, AF_INET, SOCK_STREAM
 from untwisted import core
 from untwisted.core import die
@@ -37,8 +35,6 @@ if __name__ == '__main__':
     
     con.add_map(SSL_CONNECT, handle_connect)
     con.add_map(SSL_CONNECT_ERR, handle_connect_err)
-    con.add_map(SSL_CERTIFICATE_ERR, handle_certificate_err)
-    
     con.connect_ex(('www.google.com.br', 443))
     core.gear.mainloop()    
 ~~~
