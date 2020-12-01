@@ -1,4 +1,4 @@
-The SockReader extension is used to spawn three events LOAD, RECV_ERR and CLOSE. The SockReader extension abstracts
+The SockReader extension is used to spawn three events LOAD and CLOSE. The SockReader extension abstracts
 the complexity of receiving data on a non-blocking socket away.
 
 ~~~python
@@ -59,7 +59,6 @@ then stops the reactor by making a call to die function.
 
 In the handle_connect it is installed the extension SockReader it simplifies working with non-blocking
 sockets in untwisted. Its job is to read data off its SuperSocket instance and check when connection is closed.
-Whenever it attempts to read data off a socket and an error occurs it spawns RECV_ERR.
 
 Notice the line where it sends the bad request.
 
